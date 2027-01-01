@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>June 2009 | UGC NET Paper II | Manahil al-Ilm</title>
+<style>
+:root{--green:#123e32;--deep:#0b2c25;--gold:#bd9855;--cream:#f8f6ef;--ink:#202722;--muted:#68736d;--line:#dce2dc;--blue:#dce9f7;--answered:#27966b;--review:#9b6ac6;--unanswered:#e6a23c}
+*{box-sizing:border-box}body{margin:0;background:#eef1ed;color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+header{background:var(--deep);color:white;padding:15px 4vw;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:700;letter-spacing:.4px}.brand small{display:block;color:#d9c69f;font-weight:400;font-size:12px}
+main{max-width:1200px;margin:22px auto;padding:0 16px}.intro,.panel{background:white;border:1px solid var(--line);border-radius:10px;box-shadow:0 3px 14px #142d1d0a}
+.intro{max-width:760px;margin:55px auto;padding:32px}.intro h1{color:var(--green);margin-top:0}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}.meta div{background:var(--cream);padding:12px;border-radius:7px}
+button{border:0;border-radius:6px;padding:11px 16px;cursor:pointer;font-weight:600;font-size:14px}
+.primary{background:var(--green);color:white}.secondary{background:#edf1ed;color:var(--green);border:1px solid #d5ddd6}.warn{background:#fff2df;color:#81500b}.danger{background:#a93232;color:white}
+.examhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.examtitle{font-weight:700;color:var(--green)}.timer{background:#fff;border:1px solid var(--line);padding:9px 14px;border-radius:7px;font-weight:700;font-variant-numeric:tabular-nums}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px}.panel{padding:20px}
+.qtop{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;color:var(--muted);font-size:13px}
+.question{font-size:19px;font-weight:600;margin:22px 0}
+.option{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);padding:13px;border-radius:7px;margin:10px 0;cursor:pointer}
+.option:hover{background:#f8faf8}.option input{margin-top:4px;accent-color:var(--green)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 20px}
+.pbtn{padding:9px 0;background:#f0f2ef;border:1px solid #d9dfd9;color:#333}
+.pbtn.current{outline:2px solid var(--green);outline-offset:1px}.pbtn.answered{background:var(--answered);color:white;border-color:var(--answered)}
+.pbtn.review{background:var(--review);color:white;border-color:var(--review)}.pbtn.both{background:#5d719d;color:white}.pbtn.visited{background:var(--unanswered);color:#3e2b0d;border-color:var(--unanswered)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;font-size:13px}.summary div{background:#f6f8f5;padding:9px;border-radius:6px}
+.hidden{display:none!important}.result{max-width:850px;margin:35px auto}.result h1{color:var(--green)}
+.reviewrow{padding:14px 0;border-bottom:1px solid var(--line)}.correct{color:#14734b}.incorrect{color:#a93232}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.layout aside{order:-1}.palette{grid-template-columns:repeat(10,1fr)}.intro{margin:20px auto;padding:22px}.question{font-size:17px}}
+</style></head>
+<body>
+<header><div class="brand">MANAHIL AL-ILM <small>Islamic Studies Academy · Online Mock Test</small></div><div>UGC NET · Subject Code 49</div></header>
+<main>
+<section id="welcome" class="intro">
+<h1>UGC NET Mock Test</h1><h2>Arab Culture and Islamic Studies — Paper II</h2>
+<p><b>Previous-year paper:</b> June 2009 · Booklet J-4909</p>
+<div class="meta"><div><b>Questions</b><br>50 MCQs</div><div><b>Maximum marks</b><br>100</div><div><b>Duration</b><br>1 hour 15 minutes</div><div><b>Marking</b><br>2 marks per correct answer · No negative marking</div></div>
+<p>This practice interface reproduces the original paper's question count, marks and duration. It is an independent practice resource, not an official NTA examination portal.</p>
+<p><b>Instructions:</b> Attempt all questions. Use the question palette to move between questions. Save an answer before moving on; unanswered questions receive no marks.</p>
+<button class="primary" onclick="startTest()">Start Test</button>
+</section>
+<section id="exam" class="hidden">
+<div class="examhead"><div class="examtitle">J-4909 · Arab Culture and Islamic Studies · Paper II</div><div class="timer">Time left: <span id="clock">75:00</span></div></div>
+<div class="layout">
+<section class="panel">
+<div class="qtop"><span id="qnum">Question 1 of 50</span><span>Maximum marks: 100</span></div>
+<div id="qtext" class="question"></div><div id="options"></div>
+<div class="actions">
+<button class="secondary" onclick="previousQ()">Previous</button>
+<button class="primary" onclick="saveNext()">Save &amp; Next</button>
+<button class="warn" onclick="markNext()">Mark for Review &amp; Next</button>
+<button class="secondary" onclick="clearAnswer()">Clear Response</button>
+</div>
+</section>
+<aside class="panel">
+<b>Question Palette</b><div class="palette" id="palette"></div>
+<div class="legend">
+<div><i class="dot" style="background:#27966b"></i>Answered</div><div><i class="dot" style="background:#e6a23c"></i>Not answered</div>
+<div><i class="dot" style="background:#9b6ac6"></i>Review</div><div><i class="dot" style="background:#f0f2ef;border:1px solid #aaa"></i>Not visited</div>
+</div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<div class="summary"><div>Answered<br><b id="answeredN">0</b></div><div>Not answered<br><b id="unansweredN">50</b></div><div>Marked for review<br><b id="reviewN">0</b></div><div>Not visited<br><b id="notvisitedN">49</b></div></div>
+<button class="danger" style="width:100%;margin-top:20px" onclick="confirmSubmit()">Submit Test</button>
+</aside></div></section>
+<section id="results" class="panel result hidden"></section>
+</main>
+<script>
+const questions = [
+["The Pre-Islamic Fair was held at:",["Ukāẓ","Yathrib","Ṭā’if","Yarmūk"],0],
+["Prophet Muḥammad was born in Mecca in the year:",["550","580","600","None of the above"],3],
+["The treaty of Hudaibiyah was signed between:",["The Prophet and the Meccans","The Prophet and the Jews","The Prophet and the Christians","The Prophet and the Ansar"],0],
+["Zakat is prescribed in Islam at the rate of:",["2½%","3%","3½%","4%"],0],
+["The second Rightly-guided Caliph was:",["Ḥazrat Abu Bakr","Ḥazrat ‘Umar","Ḥazrat ‘Uthman","Ḥazrat ‘Ali"],1],
+["The remarkable achievement of Ḥazrat Abu Bakr was:",["Compilation of Hadith","Compilation of Fiqh","Compilation of the Qur’ān","Compilation of Maghāzi"],2],
+["Ḥaẓrat ‘Umar was assassinated by:",["Shimr","Ḥasan bin Sabbāḥ","Abdul Raḥmān ibn Muljam","Abu Lu’lu’ Firoz"],3],
+["Dhu-al-Nurayn was the title of:",["Ḥaẓrat Ḥusain","Ḥaẓrat Abū Hurayrah","Ḥaẓrat ‘Uthmān","Ḥaẓrat Abū Mūsā Ash‘ari"],2],
+["The founder of the Umayyad dynasty was:",["Ḥaẓrat Ḥusain","Ḥaẓrat Ḥasan","Ḥaẓrat Zaynul ‘Abidin","Amir Mu‘āwiyah"],3],
+["The Dome of Rock was built during the Caliphate of:",["The Umayyads","The Abbāsids","The Fatimids","The Ayyubids"],0],
+["The diacritical marks (‘I‘rāb) in Arabic were introduced by:",["Ḥaẓrat ‘Uthmān","Ḥajjāj bin Yūsuf","‘Umar II","Imām Mālik"],1],
+["Which of the following statements is correct?",["The Sab‘ Mu‘allaqat were written by al-Khansa.","The main occupation of pre-Islamic Meccans was agriculture.","The Quraish were experienced traders.","Abu Talib was a renowned physician of Mecca."],2],
+["The Abbasid Caliphate lasted during the period:",["661–750","704–855","750–1258","850–1398"],2],
+["Baytul Ḥikmah was founded by:",["Caliph Mahdi","Caliph Mansūr","Caliph Mamūn","Caliph Mu‘tasim"],1],
+["Author of the book ‘Al-Hāwī’ was:",["Al-Fārābi","Ibn Sina","Al-Kindi","Al-Razi"],3],
+["Arrange the following poets in chronological order: (i) Imra’ul Qays (ii) Al-Mutanabbi (iii) Jarir (iv) Ḥassān bin Thābit. Choose the correct code.",["(i), (ii), (iii), (iv)","(i), (iv), (iii), (ii)","(iv), (ii), (iii), (i)","(ii), (iii), (i), (iv)"],1],
+["Diwan al-Ḥamāsah was compiled by:",["Abu Tammām","Al-Mutanabbi","Al-Buḥturi","Al-Hariri"],0],
+["The Barmakids played an important administrative role during the caliphate of:",["The Umayyads","The Abbasids","The Fatimids","The Ayyubids"],1],
+["The number of Surahs in the Qur’ān is:",["110","111","112","114"],3],
+["Which one of the following statements is correct?",["The first revelation of the Qur’ān is included in Surah ‘Alaq.","The Holy Qur’ān was revealed to the Prophet during the period of fifteen years.","Tarjumān al-Qur’ān was written by Maulana Maudūdi.","The first Urdu translation of the Qur’ān was done by Maulana Abul Kalam Azad."],0],
+["The book ‘Al-Madinat-al-Fādilah’ was written by:",["Ashraf Ali Thanvi","Al-Fārābi","Abul Kalam Azad","Imām al-Razi"],1],
+["Imām Shāfi‘i is known as:",["Geographer","Philosopher","Jurist","Chemist"],2],
+["In Islam, contemporary problems are solved through:",["Taqleed","Ijtihād","Bid‘at","None of the above"],1],
+["The Samānids were:",["Afghāns","Turks","Uzbeks","Arabs"],1],
+["The Aghlabids were:",["Shi’as","Sunnis","Khawarij","Bahais"],1],
+["The mosque of Ibn Tulun is situated in:",["Syria","Egypt","Iraq","Sudan"],1],
+["The founder of the Ikhshidi dynasty was:",["Muhammad Ishaq","Malik Kāfūr","Sāif al-Daulah","Muhammad Ibn-Tughj"],3],
+["Saif al-Daulah ruled during the period:",["944–967","950–971","959–962","960–978"],0],
+["Dhu al-Yaminayn was the title of:",["Tahir ibn Abbas","Tahir Beg","Tahir ibn Turboosh","Tahir ibn-al-Husayn"],3],
+["The real founder of the Ghaznavid dynasty was:",["Mahmood","Subuktigin","Mas‘ud","Maqsud"],1],
+["Jāmi‘ Azhar was built by:",["The Ikhshidids","The Fatimids","The Mamluks","The Tahirids"],1],
+["Zahir Baybars belonged to:",["Samanid dynasty","Mamluk dynasty","Nurid dynasty","Zangid dynasty"],1],
+["The Mamluk dynasty lasted during the period:",["750–1258","950–1275","1250–1517","1260–1571"],2],
+["The term ‘Sihāh Sittah’ is used for the collected works of:",["Tafsir","Hadith","Proverbs","Biography"],1],
+["Imam Bukhari was born in the year:",["194 A.H.","196 A.H.","198 A.H.","294 A.H."],0],
+["The term ‘Qiyās’ is used in:",["History","Astronomy","Hadith","Fiqh"],3],
+["‘Ali Sharī‘ati was a renowned Islamic scholar of:",["Syria","Iraq","Iran","Egypt"],2],
+["The eminent surgeon of Muslim Spain was:",["Abul Hamāmah","Abul Qasim al-Zahrawi","Abul Hasan","Abu Dawood"],1],
+["Who proclaimed the title of Caliph for himself among the following?",["Abdul Rahman I","Abdul Rahman II","Abdul Rahman III","Hakam I"],2],
+["Who among the following Caliphs is known as al-Dakhil?",["Abdul Rahman I","Abdul Rahman III","Hisham I","Muhammad I"],0],
+["Ziryab was the renowned:",["Architect","Jurist","Musician","Calligrapher"],2],
+["Constantinople was conquered by the Ottomans in the year:",["1326","1453","1451","1481"],1],
+["The institution of caliphate was abolished by Mustafa Kamal Pasha in the year:",["1857","1920","1924","1939"],2],
+["Who among the following is known as the Father of Alchemy?",["Al-Khwarizmi","Nasiruddin Tusi","Abul Faraj al-Isfahani","Jabir bin Hayyan"],3],
+["The first Arab philosopher was:",["Al-Kindi","Al-Farabi","Al-Ghazali","Ibn Tufail"],0],
+["The greatest historiographer of his time was:",["Ibn Arabi","Ibn Rushd","Ibn Khaldun","Ibn Khallikan"],2],
+["The author of the book “Nuzhat al-Mushtāq” was:",["Al-Idrisi","Mushtāq bin Ishtiyāq","Umar Khayyam","Al-Biruni"],0],
+["Pan-Islamic movement was started by:",["Mawardi","Jamaluddin Afghani","Hasan al-Banna","Allamah Iqbal"],1],
+["‘Asbab-e-Baghawat-e-Hind’ was written by:",["Sir Syed Ahmad Khan","Maulana Abul Kalam Azād","Maulana Maududi","Shah Waliullah"],0],
+["Hasan al-Banna started the movement of:",["Ikhwan al-Sahabah","Ikhwan al-Safa","Ikhwan al-Muslimeen","Ikhwan al-‘Ulama"],2]
+];
+let answers=Array(50).fill(null), review=Array(50).fill(false), visited=Array(50).fill(false), current=0, remaining=75*60, interval=null, submitted=false;
+function startTest(){document.getElementById('welcome').classList.add('hidden');document.getElementById('exam').classList.remove('hidden');render();interval=setInterval(tick,1000)}
+function tick(){if(submitted)return;remaining--;let m=Math.floor(remaining/60),s=remaining%60;document.getElementById('clock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(remaining<=0){clearInterval(interval);submitTest(true)}}
+function render(){visited[current]=true;document.getElementById('qnum').textContent=`Question ${current+1} of 50`;document.getElementById('qtext').textContent=questions[current][0];let box=document.getElementById('options');box.innerHTML='';questions[current][1].forEach((op,i)=>{let lab=document.createElement('label');lab.className='option';let inp=document.createElement('input');inp.type='radio';inp.name='answer';inp.checked=answers[current]===i;inp.onchange=()=>{answers[current]=i;renderPalette();counts()};let span=document.createElement('span');span.textContent=`(${String.fromCharCode(65+i)}) ${op}`;lab.append(inp,span);box.append(lab)});renderPalette();counts()}
+function renderPalette(){let p=document.getElementById('palette');p.innerHTML='';for(let i=0;i<50;i++){let b=document.createElement('button');b.textContent=i+1;b.className='pbtn';if(answers[i]!==null&&review[i])b.classList.add('both');else if(answers[i]!==null)b.classList.add('answered');else if(review[i])b.classList.add('review');else if(visited[i])b.classList.add('visited');if(i===current)b.classList.add('current');b.onclick=()=>{current=i;render()};p.append(b)}}
+function counts(){let a=answers.filter(x=>x!==null).length,r=review.filter(Boolean).length,v=visited.filter(Boolean).length;document.getElementById('answeredN').textContent=a;document.getElementById('unansweredN').textContent=50-a;document.getElementById('reviewN').textContent=r;document.getElementById('notvisitedN').textContent=50-v}
+function previousQ(){if(current>0){current--;render()}}
+function saveNext(){review[current]=false;if(current<49)current++;render()}
+function markNext(){review[current]=true;if(current<49)current++;render()}
+function clearAnswer(){answers[current]=null;render()}
+function confirmSubmit(){let left=answers.filter(x=>x===null).length;if(confirm(`Submit your test now? ${left} question(s) are unanswered.`))submitTest(false)}
+function submitTest(auto){if(submitted)return;submitted=true;clearInterval(interval);document.getElementById('exam').classList.add('hidden');let key=questions.map(q=>q[2]);let score=0,correct=0,wrong=0,blank=0;questions.forEach((q,i)=>{if(answers[i]===null)blank++;else if(answers[i]===key[i]){correct++;score+=2}else wrong++});let r=document.getElementById('results');r.classList.remove('hidden');r.innerHTML=`<h1>Test submitted</h1><p>${auto?'The test was automatically submitted because the time ended.':'Your responses have been submitted.'}</p><div class="meta"><div><b>Score</b><br>${score} / 100</div><div><b>Correct</b><br>${correct}</div><div><b>Incorrect</b><br>${wrong}</div><div><b>Unanswered</b><br>${blank}</div></div><p><b>Answer key:</b> Correct options are shown below. This key should be treated as a study aid and checked against authoritative references before formal publication.</p><div id="reviewAnswers"></div><button class="primary" onclick="location.reload()">Retake Test</button>`;let list=document.getElementById('reviewAnswers');questions.forEach((q,i)=>{let d=document.createElement('div');d.className='reviewrow';let right=q[2];let your=answers[i]===null?'Not answered':String.fromCharCode(65+answers[i])+'. '+q[1][answers[i]];d.innerHTML=`<b>Q${i+1}. ${q[0]}</b><p>Your answer: ${your}</p><p class="correct">Correct answer: ${String.fromCharCode(65+right)}. ${q[1][right]}</p>`;list.append(d)})}
+</script></body></html>

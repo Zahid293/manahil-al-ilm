@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Previous Year Papers | Manahil al-Ilm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#123e32;--dark:#0b2c25;--gold:#bd9855;--cream:#f8f6ef;--muted:#65736b}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:#26332c;font-family:'DM Sans',Arial,sans-serif}
+header{background:var(--dark);color:white;padding:18px 6%}.nav{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:1px;text-decoration:none;color:white}.brand span{display:block;color:var(--gold);font-family:Amiri,serif;font-size:19px;font-weight:400}
+nav{display:flex;gap:22px;flex-wrap:wrap}nav a{color:#e7eee9;text-decoration:none;font-size:14px}nav a:hover{color:var(--gold)}
+.hero{background:linear-gradient(120deg,#123e32,#0b2c25);color:white;text-align:center;padding:72px 20px}
+.arabic{font:42px Amiri,serif;color:var(--gold)}h1{font-size:clamp(30px,5vw,44px);margin:8px 0 12px}.hero p{max-width:680px;margin:auto;color:#d7e1da;line-height:1.7}
+main{max-width:1050px;margin:50px auto;padding:0 20px}.eyebrow{text-transform:uppercase;letter-spacing:2px;color:#98733a;font-size:12px;font-weight:700}
+h2{color:var(--green);font-size:28px;margin:8px 0}.intro{color:var(--muted);max-width:700px;line-height:1.7;margin-bottom:28px}
+.years{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.year{background:white;border:1px solid #e2e6df;border-radius:10px;padding:20px;box-shadow:0 4px 16px #123e320c}
+.year h3{margin:0 0 7px;color:var(--green);font-size:23px}.year p{margin:0 0 14px;color:var(--muted);font-size:13px}
+.year a,.year button{display:inline-block;background:var(--green);color:white;border:0;border-radius:5px;padding:10px 13px;text-decoration:none;font:600 13px 'DM Sans';cursor:pointer}
+.year button:disabled{background:#dfe5df;color:#778078;cursor:not-allowed}
+.paper-list{display:none;margin-top:12px;border-top:1px solid #e7ebe6;padding-top:12px}.paper-list.open{display:block}.paper-list a{display:block;margin:7px 0;text-align:center}
+.note{margin-top:30px;background:#f0eee5;border-left:4px solid var(--gold);padding:15px 18px;color:#59645d;font-size:13px;line-height:1.6}
+footer{background:var(--dark);color:#cbd7cf;text-align:center;padding:30px 15px;margin-top:60px;font-size:13px}footer b{color:white;letter-spacing:1px}
+</style></head>
+<body>
+<header><div class="nav"><a class="brand" href="index.html">MANAHIL AL-ILM<span>مناهل العلم</span></a><nav><a href="index.html">Home</a><a href="disciplines.html">Disciplines</a><a href="previous-year-papers.html">Previous Year Papers</a></nav></div></header>
+<section class="hero"><div class="arabic">الامتحانات السابقة</div><h1>Previous Year Papers</h1><p>UGC NET · Arab Culture and Islamic Studies · Subject Code 49</p></section>
+<main><div class="eyebrow">Question Paper Archive</div><h2>Select an Examination Year</h2><p class="intro">Choose a year to view the available previous-year question papers. Papers will be added after their source and question details have been verified.</p>
+<div class="years">
+<div class="year"><h3>2009</h3><p>June 2009 · Booklet J-4909</p><button onclick="togglePapers('y2009',this)">View papers</button><div class="paper-list" id="y2009"><a href="june-2009-paper-2.html">June 2009 — Paper II (50 MCQs)</a></div></div>
+<div class="year"><h3>2008</h3><p>Previous-year papers</p><button disabled>Coming soon</button></div>
+<div class="year"><h3>2007</h3><p>Previous-year papers</p><button disabled>Coming soon</button></div>
+<div class="year"><h3>2006</h3><p>Previous-year papers</p><button disabled>Coming soon</button></div>
+<div class="year"><h3>2005</h3><p>Previous-year papers</p><button disabled>Coming soon</button></div>
+</div>
+<div class="note"><b>Note:</b> This is an independent educational resource of Manahil al-Ilm. It is not an official UGC or NTA website. Additional years and papers will be listed only when verified source material is available.</div>
+</main><footer><b>MANAHIL AL-ILM</b><div style="font:22px Amiri;color:#bd9855">مناهل العلم</div><p>A Gateway to Islamic Knowledge</p></footer>
+<script>function togglePapers(id,button){const panel=document.getElementById(id);panel.classList.toggle('open');button.textContent=panel.classList.contains('open')?'Hide papers':'View papers'}</script>
+</body></html>
