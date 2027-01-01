@@ -41,17 +41,33 @@ textarea:focus{outline:2px solid #bd985555;border-color:var(--gold)}
 .footer-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0}
 #result{display:none;background:white;border:1px solid var(--line);padding:18px;border-radius:12px;margin-top:16px;line-height:1.6}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.panel{position:static}.palette{grid-template-columns:repeat(10,1fr)}h1{font-size:22px}.question{padding:15px}}
+.intro{max-width:760px;margin:55px auto;padding:32px;background:white;border:1px solid #dce2dc;border-radius:10px;box-shadow:0 3px 14px #142d1d0a}
+.intro h1{color:#123e32;margin-top:0;font-family:Arial,sans-serif}
+.meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}
+.meta-grid div{background:#f8f6ef;padding:12px;border-radius:7px}
+#welcome button{border:0;border-radius:6px;padding:11px 16px;cursor:pointer;font-weight:600;font-size:14px;background:#123e32;color:white}
+@media(max-width:800px){.intro{margin:20px auto;padding:22px}}
 </style>
 </head>
 <body>
 <header><div class="brand">MANAHIL AL-ILM</div><div class="sub">Islamic Studies Academy · Previous Year Papers</div></header>
-<section id="welcome" style="max-width:760px;margin:55px auto;padding:30px;background:white;border:1px solid #e5e1d6;border-radius:12px">
-<h1>UGC-NET Mock Test</h1>
+<section id="welcome" class="intro">
+<h1>UGC NET Mock Test</h1>
 <h2>Arab Culture and Islamic Studies — Paper III</h2>
-<p>June 2009 | Subject Code: 49</p>
-<p>Duration: 2 hours 30 minutes | Maximum Marks: 200</p>
-<h3>Examination Instructions</h3>
-<p>Answer the descriptive questions. Choose one elective in Section III and one essay topic in Section IV.</p>
+
+<p><b>Previous-year paper:</b> June 2009 · Booklet D-4909</p>
+
+<div class="meta-grid">
+<div><b>Questions</b><br>26 numbered questions</div>
+<div><b>Maximum marks</b><br>200</div>
+<div><b>Duration</b><br>2 hours 30 minutes</div>
+<div><b>Marking</b><br>Descriptive answers</div>
+</div>
+
+<p>This is an independent practice resource based on the June 2009 examination.</p>
+
+<p><b>Instructions:</b> Answer the descriptive questions. Choose one elective in Section III and one essay topic in Section IV.</p>
+
 <button onclick="startTest()">Start Test</button>
 </section>
  <div class="wrap hidden" id="examContent">
