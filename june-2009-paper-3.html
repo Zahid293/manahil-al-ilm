@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>June 2009 – Paper III | Manahil al-Ilm</title>
+<style>
+:root{--green:#123e32;--deep:#0b2c25;--gold:#bd9855;--cream:#f8f6ef;--ink:#24312d;--muted:#68746f;--line:#e5e1d6}
+*{box-sizing:border-box}body{margin:0;background:#f3f2ec;color:var(--ink);font-family:Arial,sans-serif}
+header{background:var(--deep);color:white;padding:20px 5%;border-bottom:3px solid var(--gold)}
+.brand{font-family:Georgia,serif;font-size:22px;letter-spacing:.4px}.sub{color:#e5d6b7;font-size:13px;margin-top:5px}
+.wrap{max-width:1150px;margin:24px auto;padding:0 16px}
+.top{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
+h1{font-family:Georgia,serif;color:var(--green);font-size:27px;margin:8px 0}
+.meta{color:var(--muted);font-size:14px;line-height:1.7}
+.timer{background:white;border:1px solid var(--line);border-radius:12px;padding:12px 18px;min-width:150px;text-align:center;box-shadow:0 3px 12px #0000000a}
+.timer small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}.timer strong{font-size:25px;color:var(--green);font-variant-numeric:tabular-nums}
+.notice{background:#fff9e9;border:1px solid #ead8ad;padding:13px 15px;border-radius:10px;margin:18px 0;font-size:13px;line-height:1.6}
+.layout{display:grid;grid-template-columns:235px 1fr;gap:18px;align-items:start}
+.panel,.question{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 12px #00000008}
+.panel{padding:16px;position:sticky;top:12px}.panel h3{font-size:14px;color:var(--green);margin:0 0 12px}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.palette button{border:1px solid #d8d8d0;background:#fff;border-radius:6px;padding:8px 0;color:var(--ink);cursor:pointer}
+.palette button.active{border:2px solid var(--gold);background:#fff8e8}.palette button.done{background:#e3efe8;border-color:#9db9a8}
+.legend{font-size:11px;color:var(--muted);line-height:1.8;margin-top:12px}
+.actions{display:grid;gap:8px;margin-top:16px}
+button.action{padding:10px;border-radius:7px;border:1px solid var(--green);background:white;color:var(--green);font-weight:600;cursor:pointer}
+button.primary{background:var(--green);color:white}
+.content{display:grid;gap:14px}.question{padding:20px;scroll-margin-top:12px}
+.qhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}
+.qnum{font-weight:700;color:var(--green)}.marks{font-size:12px;color:var(--muted);background:#f3f2ec;padding:5px 9px;border-radius:20px}
+.prompt{font-size:16px;line-height:1.55;margin:10px 0}.translation{color:#6b716d;font-size:14px;line-height:1.55;margin:6px 0 12px}
+textarea{width:100%;min-height:115px;border:1px solid #d8d8d0;border-radius:8px;padding:12px;font:15px/1.55 Arial,sans-serif;resize:vertical}
+textarea:focus{outline:2px solid #bd985555;border-color:var(--gold)}
+.reading{background:#f8f6ef;border-left:3px solid var(--gold);padding:14px;line-height:1.65;font-family:Georgia,serif;font-size:15px;margin:12px 0}
+.section{background:var(--green);color:white;border-radius:10px;padding:14px 18px}
+.section h2{font-family:Georgia,serif;font-size:20px;margin:0 0 5px}.section p{font-size:13px;margin:0;color:#e7e9e3;line-height:1.5}
+.choice{display:block;border:1px solid var(--line);border-radius:8px;padding:12px;margin:9px 0;cursor:pointer;line-height:1.5}
+.choice input{margin-right:8px;accent-color:var(--green)}
+.hidden{display:none!important}
+.footer-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0}
+#result{display:none;background:white;border:1px solid var(--line);padding:18px;border-radius:12px;margin-top:16px;line-height:1.6}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.panel{position:static}.palette{grid-template-columns:repeat(10,1fr)}h1{font-size:22px}.question{padding:15px}}
+</style>
+</head>
+<body>
+<header><div class="brand">MANAHIL AL-ILM</div><div class="sub">Islamic Studies Academy · Previous Year Papers</div></header>
+<div class="wrap">
+<div class="top">
+ <div><div class="meta">UGC-NET · June 2009 · Subject Code 49 · Booklet D-4909</div><h1>Arab Culture and Islamic Studies — Paper III</h1><div class="meta">Time: 2 hours 30 minutes · Maximum marks: 200 · 26 numbered questions</div></div>
+ <div class="timer"><small>Time remaining</small><strong id="clock">02:30:00</strong></div>
+</div>
+<div class="notice"><b>Historical-format practice paper:</b> The original Paper III was descriptive, not an MCQ paper. This online version retains its four-section structure, question wording, marks and elective choices. Typed responses are saved only in this browser while this page remains open; answers are not automatically evaluated. Section III requires one elective only, and Section IV requires one essay topic only.</div>
+<div class="layout">
+<aside class="panel">
+ <h3>Question palette</h3><div class="palette" id="palette"></div>
+ <div class="legend">Green: response entered<br>Gold outline: current question<br>Plain: not yet answered</div>
+ <div class="actions">
+  <button class="action" onclick="saveDraft()">Save responses</button>
+  <button class="action" onclick="clearResponses()">Clear responses</button>
+  <button class="action primary" onclick="submitPaper()">Submit practice paper</button>
+ </div>
+ <div class="meta" style="margin-top:12px">Submission provides a response summary only. Descriptive answers require manual assessment.</div>
+</aside>
+<main class="content" id="questions">
+ <div class="section"><h2>Section I — Comprehension</h2><p>Questions 1–5 · 5 marks each · Answer each in about 30 words · 25 marks</p></div>
+ <div class="question" id="q1"><div class="qhead"><span class="qnum">Question 1</span><span class="marks">5 marks</span></div><div class="reading">Mu‘awiyah’s reign witnessed not only the consolidation but the extension of the territories of the Caliphate. To this period belongs the expansion in North Africa for which ‘Uqbah ibn-Nafi’ was in the main responsible. In the east the complete conquest of Khurāsān was undertaken (663–71) from al-Basrah, the Oxus was crossed and Bukhārā in far-away Turkestan raided (674). Thus Mu‘āwiyah became not only the father of a dynasty but the second founder of the Caliphate after ‘Umar.<br><br>In securing his throne and extending the limits of Islamic dominion, Mu‘āwiyah relied mainly upon Syrians, who were still chiefly Christians, and upon the Syro-Arabs, who were mainly Yamanites, to the exclusion of the new Moslem immigrants from al-Hijāz.<br><br>Arabic chronicles dwell upon the sense of loyalty which the people of Syria cherished towards their new chief. Though as a soldier he was certainly inferior to ‘Ali, as a military organiser Mu‘āwiyah was second to none of his contemporaries.</div><div class="prompt">Describe the role of Amir Mu‘awiyah in the consolidation of the Islamic dominion.</div><div class="translation">इस्लामी राज्य के दृढ़ीकरण में अमीर मुआविया के योगदान का विवरण दीजिये।</div><textarea data-q="1" placeholder="Type your answer here…"></textarea></div>
+ <div class="question" id="q2"><div class="qhead"><span class="qnum">Question 2</span><span class="marks">5 marks</span></div><div class="prompt">Why did Mu‘awiyah rely on the Syrians most?</div><div class="translation">अमीर मुआविया सीरिया के वासियों पर ही भरोसा क्यों करते थे?</div><textarea data-q="2" placeholder="Type your answer here…"></textarea></div>
+ <div class="question" id="q3"><div class="qhead"><span class="qnum">Question 3</span><span class="marks">5 marks</span></div><div class="prompt">Why is Mu‘awiyah considered the second founder of the Caliphate after ‘Umar?</div><div class="translation">अमीर मुआविया को हज़रत उमर रजि. के पश्चात खिलाफ़त का दूसरा स्थापक क्यों कहा जाता है?</div><textarea data-q="3" placeholder="Type your answer here…"></textarea></div>
+ <div class="question" id="q4"><div class="qhead"><span class="qnum">Question 4</span><span class="marks">5 marks</span></div><div class="prompt">“As a soldier, Mu‘awiyah was inferior to Ali.” Discuss.</div><div class="translation">“बौहैसियत सैनिक मुआविया हज़रत अली से कम थे।” प्रकाश डालिये।</div><textarea data-q="4" placeholder="Type your answer here…"></textarea></div>
+ <div class="question" id="q5"><div class="qhead"><span class="qnum">Question 5</span><span class="marks">5 marks</span></div><div class="prompt">What was the status of Mu‘awiyah as the organiser of Islamic forces among his contemporaries?</div><div class="translation">इस्लामी सेना के आयोजक की हैसियत से अमीर मुआविया का अपने समकालीनों में क्या स्थान था?</div><textarea data-q="5" placeholder="Type your answer here…"></textarea></div>
+ <div class="section"><h2>Section II — Short Answers</h2><p>Questions 6–20 · 5 marks each · Answer each in about 30 words · 75 marks</p></div>
+ <div class="question" id="q6"><div class="qhead"><span class="qnum">Question 6</span><span class="marks">5 marks</span></div><div class="prompt">Give a brief account of the religious conditions of Pre-Islamic Arabs.</div><div class="translation">इस्लाम से पूर्व अरबों की धार्मिक स्थिति पर प्रकाश डालिये।</div><textarea data-q="6"></textarea></div>
+ <div class="question" id="q7"><div class="qhead"><span class="qnum">Question 7</span><span class="marks">5 marks</span></div><div class="prompt">Give a brief account of Prophet Muhammad’s migration to Madinah.</div><div class="translation">मुहम्मद सल्लल्लाहु अलैहि वसल्लम की मदीने की हिजरत पर एक नोट लिखिये।</div><textarea data-q="7"></textarea></div>
+ <div class="question" id="q8"><div class="qhead"><span class="qnum">Question 8</span><span class="marks">5 marks</span></div><div class="prompt">Describe the basic teachings of Islamic faith.</div><div class="translation">इस्लामी अकीदे की मूल शिक्षाओं का वर्णन कीजिये।</div><textarea data-q="8"></textarea></div>
+ <div class="question" id="q9"><div class="qhead"><span class="qnum">Question 9</span><span class="marks">5 marks</span></div><div class="prompt">Describe the major conquests during the Caliphate of Hazrat ‘Umar.</div><div class="translation">हज़रत उमर रजि. के शासनकाल में मुख्य फुतूहात का उल्लेख करें।</div><textarea data-q="9"></textarea></div>
+ <div class="question" id="q10"><div class="qhead"><span class="qnum">Question 10</span><span class="marks">5 marks</span></div><div class="prompt">Give a brief account of the political problems faced by Caliph ‘Usman.</div><div class="translation">खलीफा हज़रत उस्मान रजि. ने किस प्रकार की राजनीतिक समस्याओं का सामना किया?</div><textarea data-q="10"></textarea></div>
+ <div class="question" id="q11"><div class="qhead"><span class="qnum">Question 11</span><span class="marks">5 marks</span></div><div class="prompt">Write a short note on the rise of the Umayyad dynasty to power.</div><div class="translation">उमवी शासन के उत्थान पर एक संक्षिप्त नोट लिखिए।</div><textarea data-q="11"></textarea></div>
+ <div class="question" id="q12"><div class="qhead"><span class="qnum">Question 12</span><span class="marks">5 marks</span></div><div class="prompt">Describe, in brief, the development of the Arabic language during Umayyad rule.</div><div class="translation">उमवी शासन काल में अरबी भाषा की उन्नति पर संक्षेप में नोट लिखिए।</div><textarea data-q="12"></textarea></div>
+ <div class="question" id="q13"><div class="qhead"><span class="qnum">Question 13</span><span class="marks">5 marks</span></div><div class="prompt">Enumerate the achievements of the Bayt al-Hikmah.</div><div class="translation">बैतुल हिकमत की उपलब्धियों का वर्णन कीजिए।</div><textarea data-q="13"></textarea></div>
+ <div class="question" id="q14"><div class="qhead"><span class="qnum">Question 14</span><span class="marks">5 marks</span></div><div class="prompt">Give a brief account of the progress made in the field of Geography under the Abbasid Caliphate.</div><div class="translation">अब्बासी शासन काल में भूगोलशास्त्र में उन्नति पर संक्षेप में नोट लिखिए।</div><textarea data-q="14"></textarea></div>
+ <div class="question" id="q15"><div class="qhead"><span class="qnum">Question 15</span><span class="marks">5 marks</span></div><div class="prompt">Give a brief account of the economic concepts of Islam.</div><div class="translation">इस्लाम के आर्थिक दृष्टिकोण का संक्षेप में उल्लेख कीजिये।</div><textarea data-q="15"></textarea></div>
+ <div class="question" id="q16"><div class="qhead"><span class="qnum">Question 16</span><span class="marks">5 marks</span></div><div class="prompt">What are the main features of al-Kashshāf?</div><div class="translation">तफ़सीर “अल-कश्शाफ़” की मुख्य विशेषताओं का वर्णन कीजिये।</div><textarea data-q="16"></textarea></div>
+ <div class="question" id="q17"><div class="qhead"><span class="qnum">Question 17</span><span class="marks">5 marks</span></div><div class="prompt">Write in chronological order the establishment of the four schools of Islamic Law along with their founders.</div><div class="translation">इस्लामी फ़िक़्ह की चार विचारधाराओं के संस्थापन एवं संस्थापकों के नामों को कालानुसार क्रमबद्ध कीजिये।</div><textarea data-q="17"></textarea></div>
+ <div class="question" id="q18"><div class="qhead"><span class="qnum">Question 18</span><span class="marks">5 marks</span></div><div class="prompt">Give an account of the fundamental principles of Mu‘tazilite thought.</div><div class="translation">मोतज़िला के विचारों के मूल सिद्धान्तों का उल्लेख करें।</div><textarea data-q="18"></textarea></div>
+ <div class="question" id="q19"><div class="qhead"><span class="qnum">Question 19</span><span class="marks">5 marks</span></div><div class="prompt">Write a short note on al-Futūhāt al-Makkiyyah.</div><div class="translation">“अल-फुतूहात अल-मक्कीयाह” पर संक्षिप्त नोट लिखिये।</div><textarea data-q="19"></textarea></div>
+ <div class="question" id="q20"><div class="qhead"><span class="qnum">Question 20</span><span class="marks">5 marks</span></div><div class="prompt">Give a brief account of the Sanusi Movement.</div><div class="translation">सन्नूसी तरीक़ पर संक्षिप्त नोट लिखिये।</div><textarea data-q="20"></textarea></div>
+ <div class="section"><h2>Section III — Elective</h2><p>Choose ONE elective only and answer all five questions from that elective · 5 × 12 = 60 marks · About 200 words per answer</p></div>
+ <div class="question"><div class="qhead"><span class="qnum">Choose your elective</span><span class="marks">60 marks</span></div>
+  <label class="choice"><input type="radio" name="elective" value="islamic" checked onchange="switchElective()"> Elective I — Islamic Studies</label>
+  <label class="choice"><input type="radio" name="elective" value="arab" onchange="switchElective()"> Elective II — Arab Culture</label>
+ </div>
+ <div id="electiveIslamic">
+  <div class="question" id="q21"><div class="qhead"><span class="qnum">Question 21 · Elective I</span><span class="marks">12 marks</span></div><div class="prompt">Describe the contribution of Sir Syed Ahmad Khan as an educationist.</div><div class="translation">सर सय्यद अहमद खाँ का शैक्षिक के रूप में क्या योगदान है? उल्लेख कीजिये।</div><textarea data-q="21i" placeholder="Answer in about 200 words…"></textarea></div>
+  <div class="question" id="q22"><div class="qhead"><span class="qnum">Question 22 · Elective I</span><span class="marks">12 marks</span></div><div class="prompt">Describe the contribution of Nadwat al-Ulama in the field of education.</div><div class="translation">शिक्षा के क्षेत्र में नदवतुल उलेमा के योगदान पर लेख लिखिये।</div><textarea data-q="22i" placeholder="Answer in about 200 words…"></textarea></div>
+  <div class="question" id="q23"><div class="qhead"><span class="qnum">Question 23 · Elective I</span><span class="marks">12 marks</span></div><div class="prompt">Discuss the role of Imam Khomeini in the Islamic Revolution of 1979.</div><div class="translation">1979 की इस्लामी क्रान्ति में इमाम खुमैनी की भूमिका पर लेख लिखिये।</div><textarea data-q="23i" placeholder="Answer in about 200 words…"></textarea></div>
+  <div class="question" id="q24"><div class="qhead"><span class="qnum">Question 24 · Elective I</span><span class="marks">12 marks</span></div><div class="prompt">What are the causes leading to the establishment of secular Turkey?</div><div class="translation">धर्मनिरपेक्ष तुर्की की स्थापना के क्या मुख्य कारण थे?</div><textarea data-q="24i" placeholder="Answer in about 200 words…"></textarea></div>
+  <div class="question" id="q25"><div class="qhead"><span class="qnum">Question 25 · Elective I</span><span class="marks">12 marks</span></div><div class="prompt">Assess the personality of Saeed Nursi as a socio-political thinker.</div><div class="translation">सईद नुरसी की सामाजिक एवं राजनीतिक विचारक की हैसियत से समीक्षा करें।</div><textarea data-q="25i" placeholder="Answer in about 200 words…"></textarea></div>
+ </div>
+ <div id="electiveArab" class="hidden">
+  <div class="question" id="q21a"><div class="qhead"><span class="qnum">Question 21 · Elective II</span><span class="marks">12 marks</span></div><div class="prompt">Give an account of the impact of Western Civilization on Modern Egypt.</div><div class="translation">आधुनिक मिस्र पर पश्चिमी सभ्यता के प्रभाव पर प्रकाश डालिये।</div><textarea data-q="21a" placeholder="Answer in about 200 words…"></textarea></div>
+  <div class="question" id="q22a"><div class="qhead"><span class="qnum">Question 22 · Elective II</span><span class="marks">12 marks</span></div><div class="prompt">Write a note on al-Idrisi with special reference to his writings on India.</div><div class="translation">भारत पर उनके लेखन के हवाले से अल-इदरीसी पर एक नोट लिखिये।</div><textarea data-q="22a" placeholder="Answer in about 200 words…"></textarea></div>
+  <div class="question" id="q23a"><div class="qhead"><span class="qnum">Question 23 · Elective II</span><span class="marks">12 marks</span></div><div class="prompt">Write a note on the contribution of India to the Arabs in the field of Mathematics and Astronomy.</div><div class="translation">गणित और खगोल विज्ञान के क्षेत्र में अरबों को भारत के योगदान पर एक लेख लिखिये।</div><textarea data-q="23a" placeholder="Answer in about 200 words…"></textarea></div>
+  <div class="question" id="q24a"><div class="qhead"><span class="qnum">Question 24 · Elective II</span><span class="marks">12 marks</span></div><div class="prompt">Write a critical note on India’s foreign policy towards the crisis in Iraq.</div><div class="translation">इराक संकट से सम्बन्धित भारत की विदेश नीति का समीक्षात्मक उल्लेख कीजिये।</div><textarea data-q="24a" placeholder="Answer in about 200 words…"></textarea></div>
+  <div class="question" id="q25a"><div class="qhead"><span class="qnum">Question 25 · Elective II</span><span class="marks">12 marks</span></div><div class="prompt">Describe the social conditions of India as reflected in the writings of Ibn Battutah.</div><div class="translation">इब्ने बतूता के लेखन अनुसार भारत की सामाजिक स्थिति का वर्णन कीजिये।</div><textarea data-q="25a" placeholder="Answer in about 200 words…"></textarea></div>
+ </div>
+ <div class="section"><h2>Section IV — Essay</h2><p>Question 26 · Choose ONE topic only · 40 marks · About 1,000 words</p></div>
+ <div class="question" id="q26"><div class="qhead"><span class="qnum">Question 26</span><span class="marks">40 marks</span></div>
+  <label class="choice"><input type="radio" name="essay" value="tab" checked> Assess the contribution of Tablighi Jamaat as a reform movement in India.</label>
+  <label class="choice"><input type="radio" name="essay" value="indo"> Write an essay on contemporary Indo-Arab relations.</label>
+  <textarea data-q="26" style="min-height:220px" placeholder="Write your essay in about 1,000 words…"></textarea>
+ </div>
+</main>
+</div>
+<div class="footer-actions"><button class="action" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</button><button class="action primary" onclick="submitPaper()">Submit practice paper</button></div>
+<div id="result"></div>
+</div>
+<script>
+let remaining=150*60, current=1, timerId;
+const clock=document.getElementById('clock');
+function tick(){let h=Math.floor(remaining/3600),m=Math.floor(remaining%3600/60),s=remaining%60;clock.textContent=[h,m,s].map(x=>String(x).padStart(2,'0')).join(':');if(remaining<=0){clearInterval(timerId);submitPaper(true);return}remaining--}
+tick();timerId=setInterval(tick,1000);
+const palette=document.getElementById('palette');
+for(let i=1;i<=26;i++){let b=document.createElement('button');b.textContent=i;b.id='p'+i;b.onclick=()=>go(i);palette.appendChild(b)}
+function go(n){current=n;document.querySelectorAll('.palette button').forEach(x=>x.classList.remove('active'));document.getElementById('p'+n).classList.add('active');let target=document.getElementById('q'+n);if(target)target.scrollIntoView({behavior:'smooth',block:'start'})}
+function switchElective(){let v=document.querySelector('input[name="elective"]:checked').value;document.getElementById('electiveIslamic').classList.toggle('hidden',v!=='islamic');document.getElementById('electiveArab').classList.toggle('hidden',v!=='arab');updatePalette()}
+function updatePalette(){for(let i=1;i<=26;i++){let fields=[...document.querySelectorAll('[data-q]')].filter(x=>x.dataset.q===String(i)||x.dataset.q.startsWith(i+'i')||x.dataset.q.startsWith(i+'a'));let answered=fields.some(x=>x.value.trim());document.getElementById('p'+i).classList.toggle('done',answered)}}
+document.querySelectorAll('textarea').forEach(x=>x.addEventListener('input',updatePalette));
+function saveDraft(){let data={};document.querySelectorAll('textarea').forEach(x=>data[x.dataset.q]=x.value);data.elective=document.querySelector('input[name="elective"]:checked').value;data.essay=document.querySelector('input[name="essay"]:checked').value;try{sessionStorage.setItem('d4909draft',JSON.stringify(data));alert('Responses saved in this browser session.')}catch(e){alert('Your responses remain in the open page, but browser storage is unavailable.')}}
+function clearResponses(){if(!confirm('Clear all typed responses?'))return;document.querySelectorAll('textarea').forEach(x=>x.value='');updatePalette()}
+function submitPaper(auto=false){if(!auto&&!confirm('Submit your practice paper? You will see a response summary.'))return;clearInterval(timerId);let elective=document.querySelector('input[name="elective"]:checked').value;let count=0;document.querySelectorAll('textarea').forEach(x=>{if(x.value.trim() && !((elective==='islamic'&&x.dataset.q.endsWith('a'))||(elective==='arab'&&x.dataset.q.endsWith('i'))))count++});let box=document.getElementById('result');box.style.display='block';box.innerHTML='<h2 style="color:#123e32">Practice submission recorded</h2><p>Responses entered: <b>'+count+'</b>. Maximum marks: 200.</p><p>This is a descriptive examination. The site does not generate an automatic score or answer key. Your written answers need to be evaluated manually against an appropriate marking rubric.</p><p>Elective selected: <b>'+(elective==='islamic'?'Islamic Studies':'Arab Culture')+'</b>.</p><p>Essay topic: <b>'+(document.querySelector('input[name="essay"]:checked').value==='tab'?'Tablighi Jamaat as a reform movement in India':'Contemporary Indo-Arab relations')+'</b>.</p><button class="action" onclick="window.print()">Print response summary</button>';box.scrollIntoView({behavior:'smooth'})}
+go(1);
+</script>
+</body>
+</html>
