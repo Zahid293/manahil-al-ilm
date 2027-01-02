@@ -4,207 +4,269 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>December 2009 | Paper II | Manahil al-Ilm</title>
+<title>December 2009 Paper II | Manahil al-Ilm</title>
 <style>
-:root{--green:#123e32;--deep:#0b2c25;--gold:#bd9855;--cream:#f8f6ef}
+:root {
+  --green:#123e32;
+  --deep:#0b2c25;
+  --gold:#bd9855;
+  --cream:#f8f6ef;
+  --border:#e4e5dc;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);font-family:Arial,sans-serif;color:#24332d}
-header{background:var(--deep);color:white;padding:22px 16px;text-align:center}
-header h2{margin:0;color:#e0c18a;font-size:23px}
-header p{margin:8px 0 0;font-size:14px}
-.container{max-width:1050px;margin:25px auto;padding:15px}
-.card{background:white;border:1px solid #e6e0d2;border-radius:12px;padding:22px;margin-bottom:18px}
-h1,h2,h3{color:var(--green)}
-.intro{text-align:center;padding:35px 20px}
-.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:25px 0}
-.meta div{background:var(--cream);padding:15px;border-radius:8px}
-.meta strong{display:block;color:var(--green);margin-bottom:5px}
-button{background:var(--green);color:white;border:0;border-radius:7px;padding:12px 20px;font-size:15px;cursor:pointer}
-button:hover{background:var(--deep)}
-button:disabled{opacity:.45;cursor:not-allowed}
+body{margin:0;background:var(--cream);color:#26332d;font-family:Arial,sans-serif}
+header{background:var(--deep);color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-family:Georgia,serif;font-size:21px;font-weight:bold}
+.brand small{display:block;font:11px Arial;letter-spacing:2px;color:#d8c59f;margin-top:5px}
+.header-tag{font-size:12px;color:#e7dcc5}
+.container{max-width:1150px;margin:30px auto;padding:0 16px}
 .hidden{display:none!important}
-.examtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
-.timer{font-size:20px;font-weight:bold;color:#a33}
-.question{font-size:18px;line-height:1.6;font-weight:600;margin:22px 0}
-.option{display:block;border:1px solid #ddd8cd;border-radius:8px;padding:13px;margin:10px 0;cursor:pointer}
-.option:hover{background:#f7f5ef}
-.option input{margin-right:10px;accent-color:var(--green)}
-.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-.palette{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin-top:12px}
-.palette button{padding:9px 2px;background:#e8e6df;color:#333}
-.palette button.done{background:var(--green);color:white}
-.palette button.current{outline:3px solid var(--gold)}
-.layout{display:grid;grid-template-columns:1fr 240px;gap:18px}
-.small{font-size:13px;color:#666}
-.result{text-align:center;padding:35px}
-@media(max-width:700px){.layout{grid-template-columns:1fr}.meta{grid-template-columns:1fr}.palette{grid-template-columns:repeat(8,1fr)}}
+.welcome,.result-box{max-width:760px;margin:30px auto;background:white;border:1px solid var(--border);border-radius:13px;padding:30px;text-align:center}
+.badge{display:inline-block;background:#f2eadb;color:#765b2d;padding:7px 14px;border-radius:25px;font-size:12px;letter-spacing:1px}
+h1{font-family:Georgia,serif;color:var(--green)}
+.welcome h1{font-size:29px}
+.welcome h2{font-size:17px;font-weight:normal;color:#68736d}
+.details{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
+.detail{background:var(--cream);padding:15px 5px;border-radius:8px}
+.detail strong{display:block;color:var(--green);font-size:22px}
+.detail span{font-size:12px;color:#68736d}
+.instructions{text-align:left;background:#f7f8f5;padding:18px;border-radius:8px;font-size:14px;line-height:1.7;margin-bottom:22px}
+button{border:0;border-radius:7px;padding:12px 17px;cursor:pointer;font-size:14px;font-weight:bold}
+.primary{background:var(--green);color:white}
+.secondary{background:#edf1ed;color:var(--green)}
+.gold{background:var(--gold);color:white}
+.exam-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;align-items:start}
+.exam-main,.sidebar{background:white;border:1px solid var(--border);border-radius:12px;padding:20px}
+.exam-top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--border);padding-bottom:15px;margin-bottom:20px}
+.exam-top h2{font-family:Georgia,serif;color:var(--green);font-size:19px}
+.timer{background:#fff4e9;color:#9a4b20;padding:10px 13px;border-radius:7px;font-weight:bold}
+.question-number{font-size:13px;color:#68736d;margin-bottom:12px}
+.question-text{font-size:18px;font-weight:bold;line-height:1.55;margin-bottom:20px}
+.options{display:grid;gap:10px}
+.option{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--border);border-radius:8px;cursor:pointer;line-height:1.5}
+.option:hover{background:#f7f9f6}
+.option.selected{background:#eaf2ec;border-color:var(--green)}
+.option input{margin-top:4px;accent-color:var(--green)}
+.nav-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;padding-top:18px;border-top:1px solid var(--border)}
+.nav-buttons button{flex:1}
+.sidebar h3{color:var(--green);margin-top:0}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.palette button{padding:9px 0;background:#f4f5f2;border:1px solid var(--border)}
+.palette button.answered{background:#d8eadc;border-color:#91b99a}
+.palette button.visited{background:#f7e7c9;border-color:#d5b777}
+.palette button.current{outline:2px solid var(--gold)}
+.legend{font-size:11px;line-height:1.9;color:#68736d;margin-top:15px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.sidebar hr{border:0;border-top:1px solid var(--border);margin:17px 0}
+.summary-line{display:flex;justify-content:space-between;font-size:13px;margin:9px 0}
+.submit-side{width:100%;margin-top:14px}
+.result-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}
+.stat{background:var(--cream);padding:17px;border-radius:8px}
+.stat strong{display:block;font-size:25px;color:var(--green)}
+.stat span{font-size:12px;color:#68736d}
+.review-item{padding:14px 0;border-bottom:1px solid var(--border);line-height:1.6}
+.review-item strong{color:var(--green)}
+footer{text-align:center;color:#78827c;font-size:12px;padding:25px}
+@media(max-width:800px){.exam-layout{grid-template-columns:1fr}.sidebar{order:-1}}
+@media(max-width:480px){.welcome{padding:22px 15px}.welcome h1{font-size:24px}.details{gap:6px}.detail strong{font-size:18px}.exam-main,.sidebar{padding:15px}.nav-buttons button{min-width:45%}}
 </style>
 </head>
 <body>
 <header>
-<h2>MANAHIL AL-ILM</h2>
-<p>Islamic Studies Academy | Previous Year Papers</p>
+  <div class="brand">MANAHIL AL-ILM<small>ISLAMIC STUDIES ACADEMY</small></div>
+  <div class="header-tag">UGC-NET Previous Year Papers</div>
 </header>
 
-<div class="container">
-<section id="welcome" class="card intro">
-<h1>UGC-NET December 2009</h1>
-<h2>Paper II – Arab Culture &amp; Islamic Studies</h2>
-<p>Practice Examination</p>
-<div class="meta">
-<div><strong>Questions</strong>50 MCQs</div>
-<div><strong>Maximum Marks</strong>100</div>
-<div><strong>Duration</strong>75 Minutes</div>
-</div>
-<p>Each question carries 2 marks. There is no negative marking in this practice test.</p>
-<button onclick="startTest()">Start Test</button>
+<main class="container">
+<section id="welcome" class="welcome">
+  <span class="badge">PREVIOUS YEAR QUESTION PAPER</span>
+  <h1>UGC-NET December 2009</h1>
+  <h2>Paper II – Arab Culture and Islamic Studies</h2>
+  <div class="details">
+    <div class="detail"><strong>50</strong><span>Questions</span></div>
+    <div class="detail"><strong>100</strong><span>Maximum Marks</span></div>
+    <div class="detail"><strong>75 min</strong><span>Time Allowed</span></div>
+  </div>
+  <div class="instructions">
+    <strong>Instructions</strong>
+    <ol>
+      <li>This paper contains 50 multiple-choice questions.</li>
+      <li>Each question carries 2 marks.</li>
+      <li>Select one answer from the four alternatives.</li>
+      <li>Use the question palette to move between questions.</li>
+      <li>You may mark questions for review.</li>
+      <li>This practice version does not deduct marks for incorrect answers.</li>
+    </ol>
+  </div>
+  <button class="primary" onclick="startTest()">Start Test</button>
 </section>
 
 <section id="exam" class="hidden">
-<div class="card examtop">
-<div><strong>December 2009 – Paper II</strong><br><span class="small">Arab Culture &amp; Islamic Studies</span></div>
-<div class="timer" id="timer">75:00</div>
-</div>
-<div class="layout">
-<div class="card">
-<div id="qnumber" class="small"></div>
-<div id="question" class="question"></div>
-<div id="options"></div>
-<div class="nav">
-<button onclick="previous()">Previous</button>
-<button onclick="next()">Save &amp; Next</button>
-<button onclick="clearAnswer()" style="background:#777">Clear Response</button>
-</div>
-</div>
-<div class="card">
-<h3>Question Palette</h3>
-<div class="small">Green: Answered<br>Grey: Not answered<br>Gold outline: Current</div>
-<div id="palette" class="palette"></div>
-<hr>
-<p><strong>Answered:</strong> <span id="answered">0</span> / 50</p>
-<button onclick="submitTest()" style="background:#9a392f;width:100%">Submit Test</button>
-</div>
-</div>
+  <div class="exam-layout">
+    <div class="exam-main">
+      <div class="exam-top">
+        <h2>December 2009 – Paper II</h2>
+        <div class="timer" id="timer">75:00</div>
+      </div>
+      <div id="question-area"></div>
+      <div class="nav-buttons">
+        <button class="secondary" onclick="previousQuestion()">Previous</button>
+        <button class="primary" onclick="saveNext()">Save &amp; Next</button>
+        <button class="gold" onclick="markNext()">Mark for Review &amp; Next</button>
+        <button class="secondary" onclick="clearResponse()">Clear Response</button>
+      </div>
+    </div>
+    <aside class="sidebar">
+      <h3>Question Palette</h3>
+      <div class="palette" id="palette"></div>
+      <div class="legend">
+        <div><span class="dot" style="background:#d8eadc"></span>Answered</div>
+        <div><span class="dot" style="background:#f7e7c9"></span>Visited / unanswered</div>
+        <div><span class="dot" style="background:#f4f5f2"></span>Not visited</div>
+        <div><span class="dot" style="background:white;border:2px solid #bd9855"></span>Current question</div>
+      </div>
+      <hr>
+      <div class="summary-line"><span>Total questions</span><strong>50</strong></div>
+      <div class="summary-line"><span>Answered</span><strong id="answered-count">0</strong></div>
+      <div class="summary-line"><span>Unanswered</span><strong id="unanswered-count">50</strong></div>
+      <button class="primary submit-side" onclick="confirmSubmit()">Submit Test</button>
+    </aside>
+  </div>
 </section>
 
-<section id="result" class="card result hidden">
-<h1>Test Submitted</h1>
-<h2 id="resultAnswered"></h2>
-<p id="resultUnanswered"></p>
-<p>Your responses have been recorded in this practice session.</p>
-<p class="small">No negative marking has been applied. An authenticated answer key is required to calculate the final score.</p>
-<button onclick="location.reload()">Return to Welcome Page</button>
+<section id="result" class="result-box hidden">
+  <span class="badge">TEST COMPLETED</span>
+  <h1>Examination Summary</h1>
+  <p>Your responses have been recorded.</p>
+  <div class="result-stats">
+    <div class="stat"><strong id="result-attempted">0</strong><span>Attempted</span></div>
+    <div class="stat"><strong id="result-unanswered">0</strong><span>Unanswered</span></div>
+    <div class="stat"><strong>100</strong><span>Maximum marks</span></div>
+    <div class="stat"><strong>75 min</strong><span>Time allowed</span></div>
+  </div>
+  <p>A verified answer key has not been incorporated. Therefore, this version reports responses without calculating a score.</p>
+  <button class="primary" onclick="showReview()">Review Your Responses</button>
+  <div id="review-area" class="hidden"></div>
 </section>
-</div>
+</main>
+
+<footer>Manahil al-Ilm | Islamic Studies Academy</footer>
 
 <script>
-const questions = [
-["The war of Dahis and al-Ghabra was fought between:",["Banu Bakr and Banu Taghlib","Abs and Dhubyan","Aus and Khazraj","Quraish and Hawazin"]],
-["The first revelation of the Quran was received by the Prophet in the cave of:",["Al-Kahf","Al-Thawr","Hira","None of the above"]],
-["The first migration of the Muslims from Mecca was to:",["Taif","Madinah","Sana","Habshah"]],
-["The battle of Badr took place in the year:",["2 A.H.","3 A.H.","4 A.H.","5 A.H."]],
-["Islamic State was initially founded by Prophet Muhammad at:",["Mecca","Madinah","Taif","Jeddah"]],
-["The battle of Yamamah took place during the Caliphate of:",["Hazrat Abu Bakr","Hazrat Muawiyah","Caliph Umar bin Abdul Aziz","Caliph Mamun"]],
-["Iran was conquered during the Caliphate of:",["Hazrat Umar","Hazrat Uthman","Amir Muawiyah","Caliph Hisham"]],
-["The battle fought between Hazrat Ali and Hazrat Aishah is known as:",["The battle of Hunayn","The battle of the Camel","The battle of the Horse","The battle of Ahzab"]],
-["The capital of Hazrat Ali's Caliphate was:",["Basra","Damascus","Kufa","Baghdad"]],
-["Sindh was conquered by:",["Tariq bin Ziyad","Muhammad bin Qasim","Khalid bin Walid","Usamah bin Zayd"]],
-["Which of the following statements is correct?",["The battle of Karbala was fought during the Caliphate of Amir Muawiyah.","The compilation of Hadith was initiated by Caliph Umar II.","The last Umayyad Caliph was Walid II.","The capital of the Umayyad Caliphate was Basra."]],
-["The founder of the Abbasid dynasty was:",["Caliph Harun al-Rashid","Caliph Mansur","Abul Abbas al-Saffah","Caliph Hadi"]],
-["Mutasim succeeded to the Abbasid Caliphate after the death of:",["Caliph Amin","Caliph Mamun","Caliph al-Wathiq","Caliph al-Mutawakkil"]],
-["Hunayn bin Ishaq was a renowned:",["Translator","Historian","Astronomer","Mathematician"]],
-["Author of the book Kitab al-Manazir was:",["Ibn al-Haytham","Ibn Rushd","Ibn Arabi","Ibn Khaldun"]],
-["Arrange the following books in order in which they appeared: (i) Sirat Ibn Hisham (ii) Al-Kashshaf (iii) Ihya Ulum al-Din (iv) Hujjat-Allah al-Balighah.",["(i), (ii), (iii), (iv)","(iv), (iii), (ii), (i)","(iii), (i), (iv), (ii)","(ii), (iii), (iv), (i)"]],
-["Discovery of blood circulation in the human body was first made by:",["Ibn Sina","Ibn Zuhr","Ibn Bajja","Ibn al-Nafis"]],
-["Baghdad was destroyed by the Mongols in the year:",["1258","1268","1278","1288"]],
-["The responsibility of collection and compilation of the Quran was assigned by Hazrat Abu Bakr to:",["Hazrat Anas bin Malik","Hazrat Zayd bin Thabit","Hazrat Abuzar Ghifari","Hazrat Abu Hurayrah"]],
-["The subject-matter of al-Kashshaf is:",["Hadith","Fiqh","Ilm al-Kalam","Tafsir"]],
-["The Tafsir of al-Tabari is entitled as:",["Tafheem al-Quran","Tarjuman al-Quran","Jami al-Bayan","Bayan al-Quran"]],
-["The two primary sources of Islamic law are:",["The Quran and Hadith","Qiyas and Ijma","Istihsan and Istislah","Istidlal and Istiqlal"]],
-["The Idrisi Kingdom was founded in:",["Morocco","Egypt","Libya","Algeria"]],
-["Abbas Azam was the King of which dynasty?",["Safavid dynasty","Pahlavi dynasty","Samani dynasty","Idrisi dynasty"]],
-["Ibrahim ibn al-Aghlab was appointed as governor by:",["Caliph Mansur","Caliph Hadi","Caliph Harun al-Rashid","Caliph Mamun"]],
-["The founder of the Tulunid dynasty was:",["Ahmad","Muhammad","Mahmud","Hammad"]],
-["The Ikhshidi dynasty was founded at:",["Hims","Halab","Al-Fustat","Hirah"]],
-["The capital of the Hamadanids was:",["Al-Khartum","Al-Mawsil","Samarra","Tikreet"]],
-["The founder of the Samanid dynasty was:",["Nasr ibn Ahmad","Nasrullah","Nasr bin Hakam","Nasr bin Adham"]],
-["The renowned Persian poet Firdausi flourished during the regime of:",["Mahmood Ghaznavi","Alptigin","Al-Mutasim","None of the above"]],
-["The Fatimid dynasty lasted during the period:",["909–1171","918–1052","920–1070","910–1075"]],
-["Jerusalem was captured from the Crusaders by:",["Nuruddin Zangi","Imaduddin Zangi","Salahuddin Ayyubi","None of the above"]],
-["The author of the book Kitab al-Hind was:",["Firdausi","Al-Biruni","Ibn Khallikan","Ibn Khaldun"]],
-["The book of Hadith compiled by Imam Malik is known as:",["Sahih","Sunan","Muwatta","Al-Jami al-Kabir"]],
-["The books on Asma al-Rijal are used for the scrutiny of:",["Autobiography","Historical events","Geometrical solutions","Authenticity of Hadith"]],
-["Ibn Majah is one of the compilers of:",["Arabic short stories","Fatawa","Hadith","Lyrical poems"]],
-["Who among the following are called the Seveners?",["Ithna Asharis","Ismailis","Babis","Bahais"]],
-["The Islamic Revolution of Iran took place in:",["1917","1937","1947","1979"]],
-["The Mosque of Qurtaba (Cordova) was built by:",["Tariq bin Ziyad","Musa bin Nusair","Abdul Rahman","Tarif"]],
-["The author of the book Kitab al-Amali was:",["Al-Maqqari","Abu Ali al-Qali","Ibn al-Qutiyah","None of the above"]],
-["The first Ottoman ruler was:",["Murad I","Bayazid I","Urkhan I","Uthman I"]],
-["Who among the following Sultans was known by the title of Al-Qanuni?",["Abdul Majid","Sulaiman","Abdul Hamid","Ahmad II"]],
-["The Arabic script of Turkish language was replaced by Mustafa Kamal Pasha with:",["Roman Script","Syriac Script","Armanian Script","None of the above"]],
-["The author of al-Qanun fi al-Tibb was:",["Ibn Rushd","Ibn Maimun","Ibn Sina","Ibn Zuhr"]],
-["Umar Khayyam was a renowned:",["Historiographer","Mathematician","Geographer","Economist"]],
-["The concept of Wahdat al-Wujud was propounded by:",["Ibn Arabi","Jalaluddin Rumi","Shams Tabrez","Allamah Iqbal"]],
-["The most distinguished cartographer of the Middle Ages was:",["Al-Istakhri","Al-Yaqubi","Al-Idrisi","Al-Masudi"]],
-["The author of Hujjat Allah al-Balighah was:",["Shaikh Ahmad Sirhindi","Ibn Taimiyah","Hasan al-Bannah","Shah Waliullah"]],
-["Asrar-e-Khudi was written by:",["Maulana Abul Kalam Azad","Sir Syed Ahmad Khan","Allamah Iqbal","Maulana Maududi"]],
-["Choose the odd among the following:",["Al-Razi","Ibn Sina","Ali bin Yunus","Abul Qasim al-Zahrawi"]]
-];
+/*
+  QUESTION DATA:
+  Replace these placeholders with the verified original
+  December 2009 Paper II questions before publishing.
+*/
+const questions = Array.from({length:50},(_,i)=>({
+  q:"Question "+(i+1)+": Verified original question text to be inserted.",
+  o:["Option A","Option B","Option C","Option D"]
+}));
 
-let current=0, answers=Array(50).fill(null), seconds=75*60, timerId;
+let current=0;
+let answers=Array(50).fill(null);
+let visited=Array(50).fill(false);
+let marked=Array(50).fill(false);
+let remaining=75*60;
+let timerInterval=null;
+let submitted=false;
 
 function startTest(){
- document.getElementById('welcome').classList.add('hidden');
- document.getElementById('exam').classList.remove('hidden');
- renderPalette(); showQuestion(); updateCount();
- timerId=setInterval(()=>{
-  seconds--;
-  let m=Math.floor(seconds/60),s=seconds%60;
-  document.getElementById('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
-  if(seconds<=0) submitTest();
- },1000);
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("exam").classList.remove("hidden");
+  visited[0]=true;
+  render();
+  timerInterval=setInterval(()=>{
+    if(submitted)return;
+    remaining--;
+    updateTimer();
+    if(remaining<=0){
+      clearInterval(timerInterval);
+      submitTest();
+    }
+  },1000);
 }
-function showQuestion(){
- const q=questions[current];
- document.getElementById('qnumber').textContent='Question '+(current+1)+' of 50';
- document.getElementById('question').textContent=q[0];
- document.getElementById('options').innerHTML='';
- q[1].forEach((option,i)=>{
-  const label=document.createElement('label');
-  label.className='option';
-  const input=document.createElement('input');
-  input.type='radio';input.name='answer';input.checked=answers[current]===i;
-  input.addEventListener('change',()=>{answers[current]=i;renderPalette();updateCount();});
-  label.appendChild(input);
-  label.appendChild(document.createTextNode('('+String.fromCharCode(65+i)+') '+option));
-  document.getElementById('options').appendChild(label);
- });
- renderPalette();
+function updateTimer(){
+  const m=Math.floor(remaining/60);
+  const s=remaining%60;
+  document.getElementById("timer").textContent=
+    String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
 }
-function renderPalette(){
- const p=document.getElementById('palette');p.innerHTML='';
- questions.forEach((q,i)=>{
-  const b=document.createElement('button');b.textContent=i+1;
-  if(answers[i]!==null)b.classList.add('done');
-  if(i===current)b.classList.add('current');
-  b.onclick=()=>{current=i;showQuestion();};
-  p.appendChild(b);
- });
+function render(){
+  const q=questions[current];
+  let html=`<div class="question-number">Question ${current+1} of 50</div>`;
+  html+=`<div class="question-text">${q.q}</div><div class="options">`;
+  q.o.forEach((option,i)=>{
+    const checked=answers[current]===i?"checked":"";
+    const selected=answers[current]===i?"selected":"";
+    html+=`<label class="option ${selected}">
+      <input type="radio" name="answer" ${checked}
+      onchange="selectAnswer(${i})">
+      <span><strong>(${String.fromCharCode(65+i)})</strong> ${option}</span>
+    </label>`;
+  });
+  html+="</div>";
+  document.getElementById("question-area").innerHTML=html;
+  updateCounts();
+  updatePalette();
 }
-function updateCount(){
- const n=answers.filter(a=>a!==null).length;
- document.getElementById('answered').textContent=n;
+function selectAnswer(i){answers[current]=i;render();}
+function previousQuestion(){
+  if(current>0){current--;visited[current]=true;render();}
 }
-function next(){if(current<49){current++;showQuestion();}}
-function previous(){if(current>0){current--;showQuestion();}}
-function clearAnswer(){answers[current]=null;showQuestion();updateCount();}
+function saveNext(){
+  if(current<49){current++;visited[current]=true;render();}
+}
+function markNext(){
+  marked[current]=true;
+  if(current<49){current++;visited[current]=true;}
+  render();
+}
+function clearResponse(){answers[current]=null;render();}
+function updatePalette(){
+  const p=document.getElementById("palette");
+  p.innerHTML="";
+  questions.forEach((q,i)=>{
+    const b=document.createElement("button");
+    b.textContent=i+1;
+    if(answers[i]!==null)b.classList.add("answered");
+    else if(visited[i])b.classList.add("visited");
+    if(i===current)b.classList.add("current");
+    b.onclick=()=>{current=i;visited[i]=true;render();};
+    p.appendChild(b);
+  });
+}
+function updateCounts(){
+  const n=answers.filter(a=>a!==null).length;
+  document.getElementById("answered-count").textContent=n;
+  document.getElementById("unanswered-count").textContent=50-n;
+}
+function confirmSubmit(){
+  const n=answers.filter(a=>a!==null).length;
+  if(confirm("You have attempted "+n+" questions and left "+(50-n)+" unanswered. Submit your test?")){
+    submitTest();
+  }
+}
 function submitTest(){
- clearInterval(timerId);
- const attempted=answers.filter(a=>a!==null).length;
- document.getElementById('exam').classList.add('hidden');
- document.getElementById('result').classList.remove('hidden');
- document.getElementById('resultAnswered').textContent='Attempted: '+attempted+' / 50';
- document.getElementById('resultUnanswered').textContent='Unanswered: '+(50-attempted);
+  if(submitted)return;
+  submitted=true;
+  clearInterval(timerInterval);
+  const n=answers.filter(a=>a!==null).length;
+  document.getElementById("exam").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  document.getElementById("result-attempted").textContent=n;
+  document.getElementById("result-unanswered").textContent=50-n;
+}
+function showReview(){
+  const area=document.getElementById("review-area");
+  area.classList.remove("hidden");
+  let html="<h2 style='color:#123e32'>Your Responses</h2>";
+  questions.forEach((q,i)=>{
+    const response=answers[i]===null?"Not answered":
+      "Your answer: ("+String.fromCharCode(65+answers[i])+") "+q.o[answers[i]];
+    html+=`<div class="review-item"><strong>Q${i+1}. ${q.q}</strong><br>${response}</div>`;
+  });
+  area.innerHTML=html;
 }
 </script>
 </body>
