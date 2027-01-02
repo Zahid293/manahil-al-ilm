@@ -6,12 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>December 2009 Paper II | Manahil al-Ilm</title>
 <style>
-:root {
-  --green:#123e32;
-  --deep:#0b2c25;
-  --gold:#bd9855;
-  --cream:#f8f6ef;
-  --border:#e4e5dc;
+:root{
+  --green:#123e32;--deep:#0b2c25;--gold:#bd9855;
+  --cream:#f8f6ef;--border:#e4e5dc;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:#26332d;font-family:Arial,sans-serif}
@@ -54,6 +51,7 @@ button{border:0;border-radius:7px;padding:12px 17px;cursor:pointer;font-size:14p
 .palette button{padding:9px 0;background:#f4f5f2;border:1px solid var(--border)}
 .palette button.answered{background:#d8eadc;border-color:#91b99a}
 .palette button.visited{background:#f7e7c9;border-color:#d5b777}
+.palette button.marked{background:#e8ddf5;border-color:#a58ac5}
 .palette button.current{outline:2px solid var(--gold)}
 .legend{font-size:11px;line-height:1.9;color:#68736d;margin-top:15px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
@@ -66,38 +64,52 @@ button{border:0;border-radius:7px;padding:12px 17px;cursor:pointer;font-size:14p
 .stat span{font-size:12px;color:#68736d}
 .review-item{padding:14px 0;border-bottom:1px solid var(--border);line-height:1.6}
 .review-item strong{color:var(--green)}
+.review-correct{color:#287044}
 footer{text-align:center;color:#78827c;font-size:12px;padding:25px}
 @media(max-width:800px){.exam-layout{grid-template-columns:1fr}.sidebar{order:-1}}
-@media(max-width:480px){.welcome{padding:22px 15px}.welcome h1{font-size:24px}.details{gap:6px}.detail strong{font-size:18px}.exam-main,.sidebar{padding:15px}.nav-buttons button{min-width:45%}}
+@media(max-width:480px){
+  .welcome{padding:22px 15px}.welcome h1{font-size:24px}
+  .details{gap:6px}.detail strong{font-size:18px}
+  .exam-main,.sidebar{padding:15px}
+  .nav-buttons button{min-width:45%}
+}
 </style>
 </head>
 <body>
+
 <header>
-  <div class="brand">MANAHIL AL-ILM<small>ISLAMIC STUDIES ACADEMY</small></div>
+  <div class="brand">MANAHIL AL-ILM
+    <small>ISLAMIC STUDIES ACADEMY</small>
+  </div>
   <div class="header-tag">UGC-NET Previous Year Papers</div>
 </header>
 
 <main class="container">
+
 <section id="welcome" class="welcome">
   <span class="badge">PREVIOUS YEAR QUESTION PAPER</span>
   <h1>UGC-NET December 2009</h1>
   <h2>Paper II – Arab Culture and Islamic Studies</h2>
+
   <div class="details">
     <div class="detail"><strong>50</strong><span>Questions</span></div>
     <div class="detail"><strong>100</strong><span>Maximum Marks</span></div>
     <div class="detail"><strong>75 min</strong><span>Time Allowed</span></div>
   </div>
+
   <div class="instructions">
     <strong>Instructions</strong>
     <ol>
       <li>This paper contains 50 multiple-choice questions.</li>
       <li>Each question carries 2 marks.</li>
       <li>Select one answer from the four alternatives.</li>
+      <li>All questions are compulsory in the original paper.</li>
       <li>Use the question palette to move between questions.</li>
-      <li>You may mark questions for review.</li>
+      <li>You may mark questions for review and return to them.</li>
       <li>This practice version does not deduct marks for incorrect answers.</li>
     </ol>
   </div>
+
   <button class="primary" onclick="startTest()">Start Test</button>
 </section>
 
@@ -108,7 +120,9 @@ footer{text-align:center;color:#78827c;font-size:12px;padding:25px}
         <h2>December 2009 – Paper II</h2>
         <div class="timer" id="timer">75:00</div>
       </div>
+
       <div id="question-area"></div>
+
       <div class="nav-buttons">
         <button class="secondary" onclick="previousQuestion()">Previous</button>
         <button class="primary" onclick="saveNext()">Save &amp; Next</button>
@@ -116,19 +130,25 @@ footer{text-align:center;color:#78827c;font-size:12px;padding:25px}
         <button class="secondary" onclick="clearResponse()">Clear Response</button>
       </div>
     </div>
+
     <aside class="sidebar">
       <h3>Question Palette</h3>
       <div class="palette" id="palette"></div>
+
       <div class="legend">
         <div><span class="dot" style="background:#d8eadc"></span>Answered</div>
         <div><span class="dot" style="background:#f7e7c9"></span>Visited / unanswered</div>
+        <div><span class="dot" style="background:#e8ddf5"></span>Marked for review</div>
         <div><span class="dot" style="background:#f4f5f2"></span>Not visited</div>
         <div><span class="dot" style="background:white;border:2px solid #bd9855"></span>Current question</div>
       </div>
+
       <hr>
       <div class="summary-line"><span>Total questions</span><strong>50</strong></div>
       <div class="summary-line"><span>Answered</span><strong id="answered-count">0</strong></div>
       <div class="summary-line"><span>Unanswered</span><strong id="unanswered-count">50</strong></div>
+      <div class="summary-line"><span>Marked for review</span><strong id="marked-count">0</strong></div>
+
       <button class="primary submit-side" onclick="confirmSubmit()">Submit Test</button>
     </aside>
   </div>
@@ -138,30 +158,237 @@ footer{text-align:center;color:#78827c;font-size:12px;padding:25px}
   <span class="badge">TEST COMPLETED</span>
   <h1>Examination Summary</h1>
   <p>Your responses have been recorded.</p>
+
   <div class="result-stats">
-    <div class="stat"><strong id="result-attempted">0</strong><span>Attempted</span></div>
-    <div class="stat"><strong id="result-unanswered">0</strong><span>Unanswered</span></div>
+    <div class="stat"><strong id="result-attempted">0</strong><span>Questions attempted</span></div>
+    <div class="stat"><strong id="result-unanswered">0</strong><span>Questions unanswered</span></div>
     <div class="stat"><strong>100</strong><span>Maximum marks</span></div>
     <div class="stat"><strong>75 min</strong><span>Time allowed</span></div>
   </div>
-  <p>A verified answer key has not been incorporated. Therefore, this version reports responses without calculating a score.</p>
+
+  <p>A verified official answer key has not been incorporated. Therefore, this version reports your responses without calculating a score.</p>
+
   <button class="primary" onclick="showReview()">Review Your Responses</button>
   <div id="review-area" class="hidden"></div>
 </section>
+
 </main>
 
 <footer>Manahil al-Ilm | Islamic Studies Academy</footer>
 
 <script>
-/*
-  QUESTION DATA:
-  Replace these placeholders with the verified original
-  December 2009 Paper II questions before publishing.
-*/
-const questions = Array.from({length:50},(_,i)=>({
-  q:"Question "+(i+1)+": Verified original question text to be inserted.",
-  o:["Option A","Option B","Option C","Option D"]
-}));
+const questions = [
+{
+q:"The war of Dahis and al-Ghabra was fought between",
+o:["Banu Bakr and Banu Taghlib","'Abs and Dhubyan","Aus and Khazraj","Quraish and Hawazin"]
+},
+{
+q:"The first revelation of the Quran was received by the Prophet in the cave of",
+o:["Al-Kahf","Al-Thawr","Hira","None of the above"]
+},
+{
+q:"The first migration of the Muslims from Mecca was to",
+o:["Ta'if","Madinah","Sana'a","Habshah"]
+},
+{
+q:"The battle of Badr took place in the year",
+o:["2 A.H.","3 A.H.","4 A.H.","5 A.H."]
+},
+{
+q:"Islamic State was initially founded by Prophet Muhammad at",
+o:["Mecca","Madinah","Ta'if","Jeddah"]
+},
+{
+q:"The battle of Yamamah took place during the Caliphate of",
+o:["Hazrat Abu Bakr","Hazrat Mu'awiyah","Caliph Umar bin Abdul Aziz","Caliph Mamun"]
+},
+{
+q:"Iran was conquered during the Caliphate of",
+o:["Hazrat Umar","Hazrat Uthman","Amir Mu'awiyah","Caliph Hisham"]
+},
+{
+q:"The battle fought between Hazrat Ali and Hazrat Aishah is known as",
+o:["The battle of Hunayn","The battle of the Camel","The battle of the Horse","The battle of Ahzab"]
+},
+{
+q:"The capital of Hazrat Ali's Caliphate was",
+o:["Basra","Damascus","Kufa","Baghdad"]
+},
+{
+q:"Sindh was conquered by",
+o:["Tariq bin Ziyad","Muhammad bin Qasim","Khalid bin Walid","Usamah bin Zayd"]
+},
+{
+q:"Which of the following statements is correct?",
+o:[
+"The battle of Karbala was fought during the Caliphate of Amir Mu'awiyah.",
+"The compilation of Hadith was initiated by Caliph Umar II.",
+"The last Umayyad Caliph was Walid II.",
+"The capital of the Umayyad Caliphate was Basra."
+]
+},
+{
+q:"The founder of the Abbasid dynasty was",
+o:["Caliph Harun al-Rashid","Caliph Mansur","Abul Abbas al-Saffah","Caliph Hadi"]
+},
+{
+q:"Mu'tasim succeeded to the Abbasid Caliphate after the death of",
+o:["Caliph Amin","Caliph Mamun","Caliph al-Wathiq","Caliph al-Mutawakkil"]
+},
+{
+q:"Hunayn bin Ishaq was a renowned",
+o:["Translator","Historian","Astronomer","Mathematician"]
+},
+{
+q:"Author of the book 'Kitab al-Manazir' was",
+o:["Ibn al-Haytham","Ibn Rushd","Ibn Arabi","Ibn Khaldun"]
+},
+{
+q:"Arrange the following books in order in which they appeared. Use the code given below: (i) Sirat Ibn Hisham (ii) Al-Kashshaf (iii) Ihya Ulum al-Din (iv) Hujjat-Allah al-Balighah",
+o:[
+"(i), (ii), (iii), (iv)",
+"(iv), (iii), (ii), (i)",
+"(iii), (i), (iv), (ii)",
+"(ii), (iii), (iv), (i)"
+]
+},
+{
+q:"Discovery of blood circulation in the human body was first made by",
+o:["Ibn Sina","Ibn Zuhr","Ibn Bajja","Ibn al-Nafis"]
+},
+{
+q:"Baghdad was destroyed by the Mongols in the year",
+o:["1258","1268","1278","1288"]
+},
+{
+q:"The responsibility of collection and compilation of the Quran was assigned by Hazrat Abu Bakr, to",
+o:["Hazrat Anas bin Malik","Hazrat Zayd bin Thabit","Hazrat Abuzar Ghifari","Hazrat Abu Hurayrah"]
+},
+{
+q:"The subject-matter of al-Kashshaf is",
+o:["Hadith","Fiqh","Ilm al-Kalam","Tafsir"]
+},
+{
+q:"The Tafsir of al-Tabari is entitled as",
+o:["Tafheem al-Quran","Tarjuman al-Quran","Jami al-Bayan","Bayan al-Quran"]
+},
+{
+q:"The two primary sources of Islamic law are",
+o:["The Quran and Hadith","Qiyas and Ijma","Istihsan and Istislah","Istidlal and Isti'qal"]
+},
+{
+q:"The Idrisi Kingdom was founded in",
+o:["Morocco","Egypt","Libya","Algeria"]
+},
+{
+q:"Abbas Azam was the King of",
+o:["Safavid dynasty","Pahlavi dynasty","Samani dynasty","Idrisi dynasty"]
+},
+{
+q:"Ibrahim ibn al-Aghlab was appointed as governor by",
+o:["Caliph Mansur","Caliph Hadi","Caliph Harun al-Rashid","Caliph Mamun"]
+},
+{
+q:"The founder of the Tulunid dynasty was",
+o:["Ahmad","Muhammad","Mahmud","Hammad"]
+},
+{
+q:"The Ikhshidi dynasty was founded at",
+o:["Hims","Halab","al-Fustat","Hirah"]
+},
+{
+q:"The capital of the Hamadanids was",
+o:["Al-Khartum","Al-Mawsil","Samarra","Tikreet"]
+},
+{
+q:"The founder of the Samanid dynasty was",
+o:["Nasr ibn Ahmad","Nasrullah","Nasr bin Hakam","Nasr bin Adham"]
+},
+{
+q:"The renowned Persian poet Firdausi flourished during the regime of",
+o:["Mahmood Ghaznavi","Alptigin","Al-Mu'tasim","None of the above"]
+},
+{
+q:"The Fatimid dynasty lasted during the period",
+o:["909–1171","918–1052","920–1070","910–1075"]
+},
+{
+q:"Jerusalem was captured from the Crusaders by",
+o:["Nuruddin Zangi","Imaduddin Zangi","Salahuddin Ayyubi","None of the above"]
+},
+{
+q:"The author of the book 'Kitab al-Hind' was",
+o:["Firdausi","Al-Biruni","Ibn Khallikan","Ibn Khaldun"]
+},
+{
+q:"The book of Hadith compiled by Imam Malik is known as",
+o:["Sahih","Sunan","Muwatta","al-Jami al-Kabir"]
+},
+{
+q:"The books on 'Asma al-Rijal' are used for the scrutiny of",
+o:["Autobiography","Historical Events","Geometrical solutions","Authenticity of Hadith"]
+},
+{
+q:"Ibn Majah is one of the compilers of",
+o:["Arabic short stories","Fatawa","Hadith","Lyrical poems"]
+},
+{
+q:"Who among the following are called the 'Seveners'?",
+o:["Ithna Asharis","Ismailis","Babis","Bahais"]
+},
+{
+q:"The Islamic Revolution of Iran took place in",
+o:["1917","1937","1947","1979"]
+},
+{
+q:"The Mosque of Qurtaba (Cordova) was built by",
+o:["Tariq bin Ziyad","Musa bin Nusair","Abdul Rahman","Tarif"]
+},
+{
+q:"The author of the book 'Kitab al-Amali' was",
+o:["Al-Maqqari","Abu Ali al-Qali","Ibn al-Qutiyah","None of the above"]
+},
+{
+q:"The first Ottoman ruler was",
+o:["Murad I","Bayazid I","Urkhan I","Uthman I"]
+},
+{
+q:"Who among the following Sultans was known by the title of Al-Qanuni?",
+o:["Abdul Majid","Sulaiman","Abdul Hamid","Ahmad II"]
+},
+{
+q:"The Arabic script of Turkish language was replaced by Mustafa Kamal Pasha with",
+o:["Roman Script","Syriac Script","Armanian Script","None of the above"]
+},
+{
+q:"The author of al-Qanun fi al-Tibb was",
+o:["Ibn Rushd","Ibn Maimun","Ibn Sina","Ibn Zuhr"]
+},
+{
+q:"Umar Khayyam was a renowned",
+o:["Historiographer","Mathematician","Geographer","Economist"]
+},
+{
+q:"The concept of Wahdat al-Wujud was propounded by",
+o:["Ibn Arabi","Jalaluddin Rumi","Shams Tabrez","Allamah Iqbal"]
+},
+{
+q:"The most distinguished cartographer of the Middle Ages was",
+o:["Al-Istakhri","Al-Yaqubi","Al-Idrisi","Al-Masudi"]
+},
+{
+q:"The author of Hujjatul Allah al-Balighah was",
+o:["Shaikh Ahmad Sirhindi","Ibn Taimiyah","Hasan al-Bannah","Shah Waliullah"]
+},
+{
+q:"Asrar-e-Khudi was written by",
+o:["Maulana Abul Kalam Azad","Sir Syed Ahmad Khan","Allamah Iqbal","Maulana Maududi"]
+},
+{
+q:"Choose the odd among the following:",
+o:["Al-Razi","Ibn Sina","Ali bin Yunus","Abul Qasim al-Zahrawi"]
+}
+];
 
 let current=0;
 let answers=Array(50).fill(null);
@@ -176,6 +403,7 @@ function startTest(){
   document.getElementById("exam").classList.remove("hidden");
   visited[0]=true;
   render();
+
   timerInterval=setInterval(()=>{
     if(submitted)return;
     remaining--;
@@ -186,86 +414,150 @@ function startTest(){
     }
   },1000);
 }
+
 function updateTimer(){
   const m=Math.floor(remaining/60);
   const s=remaining%60;
   document.getElementById("timer").textContent=
     String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
 }
+
 function render(){
   const q=questions[current];
   let html=`<div class="question-number">Question ${current+1} of 50</div>`;
   html+=`<div class="question-text">${q.q}</div><div class="options">`;
+
   q.o.forEach((option,i)=>{
     const checked=answers[current]===i?"checked":"";
     const selected=answers[current]===i?"selected":"";
     html+=`<label class="option ${selected}">
-      <input type="radio" name="answer" ${checked}
+      <input type="radio" name="answer" value="${i}" ${checked}
       onchange="selectAnswer(${i})">
       <span><strong>(${String.fromCharCode(65+i)})</strong> ${option}</span>
     </label>`;
   });
+
   html+="</div>";
   document.getElementById("question-area").innerHTML=html;
   updateCounts();
   updatePalette();
 }
-function selectAnswer(i){answers[current]=i;render();}
-function previousQuestion(){
-  if(current>0){current--;visited[current]=true;render();}
-}
-function saveNext(){
-  if(current<49){current++;visited[current]=true;render();}
-}
-function markNext(){
-  marked[current]=true;
-  if(current<49){current++;visited[current]=true;}
+
+function selectAnswer(i){
+  answers[current]=i;
   render();
 }
-function clearResponse(){answers[current]=null;render();}
+
+function previousQuestion(){
+  if(current>0){
+    current--;
+    visited[current]=true;
+    render();
+  }
+}
+
+function saveNext(){
+  if(current<49){
+    current++;
+    visited[current]=true;
+    render();
+  }
+}
+
+function markNext(){
+  marked[current]=true;
+  if(current<49){
+    current++;
+    visited[current]=true;
+  }
+  render();
+}
+
+function clearResponse(){
+  answers[current]=null;
+  render();
+}
+
 function updatePalette(){
   const p=document.getElementById("palette");
   p.innerHTML="";
+
   questions.forEach((q,i)=>{
     const b=document.createElement("button");
     b.textContent=i+1;
-    if(answers[i]!==null)b.classList.add("answered");
-    else if(visited[i])b.classList.add("visited");
+
+    if(marked[i]){
+      b.classList.add("marked");
+    }else if(answers[i]!==null){
+      b.classList.add("answered");
+    }else if(visited[i]){
+      b.classList.add("visited");
+    }
+
     if(i===current)b.classList.add("current");
-    b.onclick=()=>{current=i;visited[i]=true;render();};
+
+    b.onclick=()=>{
+      current=i;
+      visited[i]=true;
+      render();
+    };
+
     p.appendChild(b);
   });
 }
+
 function updateCounts(){
   const n=answers.filter(a=>a!==null).length;
+  const m=marked.filter(Boolean).length;
+
   document.getElementById("answered-count").textContent=n;
   document.getElementById("unanswered-count").textContent=50-n;
+  document.getElementById("marked-count").textContent=m;
 }
+
 function confirmSubmit(){
   const n=answers.filter(a=>a!==null).length;
-  if(confirm("You have attempted "+n+" questions and left "+(50-n)+" unanswered. Submit your test?")){
+  const unanswered=50-n;
+
+  if(confirm(
+    "You have attempted "+n+
+    " questions and left "+unanswered+
+    " unanswered. Are you sure you want to submit?"
+  )){
     submitTest();
   }
 }
+
 function submitTest(){
   if(submitted)return;
   submitted=true;
   clearInterval(timerInterval);
+
   const n=answers.filter(a=>a!==null).length;
+
   document.getElementById("exam").classList.add("hidden");
   document.getElementById("result").classList.remove("hidden");
   document.getElementById("result-attempted").textContent=n;
   document.getElementById("result-unanswered").textContent=50-n;
 }
+
 function showReview(){
   const area=document.getElementById("review-area");
   area.classList.remove("hidden");
+
   let html="<h2 style='color:#123e32'>Your Responses</h2>";
+
   questions.forEach((q,i)=>{
-    const response=answers[i]===null?"Not answered":
-      "Your answer: ("+String.fromCharCode(65+answers[i])+") "+q.o[answers[i]];
-    html+=`<div class="review-item"><strong>Q${i+1}. ${q.q}</strong><br>${response}</div>`;
+    const response=answers[i]===null
+      ?"Not answered"
+      :"Your answer: ("+String.fromCharCode(65+answers[i])+") "+q.o[answers[i]];
+
+    html+=`<div class="review-item">
+      <strong>Q${i+1}. ${q.q}</strong><br>
+      ${response}
+    </div>`;
   });
+
   area.innerHTML=html;
 }
 </script>
